@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WahlKompass RLP 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E63946;
+            --secondary: #1D3557;
+            --accent: #F4A261;
+            --light: #F1FAEE;
+            --dark: #2A2A2A;
+            --border: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #F1FAEE 0%, #E8F4F8 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .date-info {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .intro {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--accent);
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .intro h2 {
+            font-family: 'Fraunces', serif;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .intro p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .parties-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .party-badge {
+            background: var(--light);
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 2px solid var(--border);
+        }
+
+        .start-section {
+            text-align: center;
+            margin: 50px 0;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 30px rgba(230, 57, 70, 0.3);
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(230, 57, 70, 0.4);
+        }
+
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 50px;
+            height: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+            border-radius: 50px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-number {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--secondary);
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .special-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .special-btn {
+            flex: 1;
+            background: white;
+            border: 2px solid var(--secondary);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: 'Work Sans', sans-serif;
+            color: var(--secondary);
+        }
+
+        .special-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .special-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .weight-indicator {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 1.1rem;
+        }
+
+        .answer-btn {
+            background: var(--light);
+            border: 3px solid var(--border);
+            padding: 20px 30px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Work Sans', sans-serif;
+            color: var(--dark);
+        }
+
+        .answer-btn:hover {
+            background: white;
+            border-color: var(--accent);
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .answer-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(29, 53, 87, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--accent);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .result-card:hover {
+            transform: translateX(5px);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .party-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .match-score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Fraunces', serif;
+        }
+
+        .match-bar {
+            background: var(--light);
+            height: 20px;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .match-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 50px;
+            transition: width 1s ease;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .expand-btn:hover {
+            color: var(--primary);
+        }
+
+        .party-details {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--light);
+        }
+
+        .party-details.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .detail-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 12px;
+        }
+
+        .detail-question {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .detail-answer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .answer-icon {
+            font-size: 1.2rem;
+        }
+
+        .user-answer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .detail-statement {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .restart-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 40px auto 0;
+            display: block;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(244, 162, 97, 0.4);
+        }
+
+        .disclaimer {
+            background: #FFF9E6;
+            border: 2px solid #FFD93D;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 30px 25px;
+            }
+
+            .intro {
+                padding: 25px;
+            }
+
+            .answer-btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WahlKompass RLP</h1>
+            <p class="subtitle">Landtagswahl 2026</p>
+            <p class="date-info">22. März 2026</p>
+        </header>
+
+        <div id="intro" class="intro">
+            <h2>Willkommen beim WahlKompass</h2>
+            <p>Der WahlKompass hilft dir, die Positionen der Parteien zur Landtagswahl in Rheinland-Pfalz 2026 besser kennenzulernen. Beantworte 45 Fragen zu wichtigen landespolitischen Themen und finde heraus, welche Parteien deinen Ansichten am nächsten stehen.</p>
+            
+            <p><strong>Hinweis:</strong> Der WahlKompass basiert auf aktuell verfügbaren Informationen und Wahlkampfaussagen. Der offizielle Wahl-O-Mat der Bundeszentrale für politische Bildung wird am 19. Februar 2026 freigeschaltet.</p>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; font-size: 1.2rem; color: var(--secondary);">Zur Wahl zugelassene Parteien:</h3>
+            <div class="parties-list">
+                <div class="party-badge">SPD</div>
+                <div class="party-badge">CDU</div>
+                <div class="party-badge">Grüne</div>
+                <div class="party-badge">AfD</div>
+                <div class="party-badge">FDP</div>
+                <div class="party-badge">Freie Wähler</div>
+                <div class="party-badge">Die Linke</div>
+                <div class="party-badge">ÖDP</div>
+                <div class="party-badge">Volt</div>
+                <div class="party-badge">Tierschutzpartei</div>
+                <div class="party-badge">BSW</div>
+                <div class="party-badge">Humanisten</div>
+            </div>
+        </div>
+
+        <div class="start-section">
+            <button class="start-btn" onclick="startQuiz()">Jetzt starten</button>
+        </div>
+
+        <div id="quiz" class="quiz-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-card">
+                <div>
+                    <div class="question-number" id="questionNumber"></div>
+                    <h2 class="question-text" id="questionText"></h2>
+                </div>
+
+                <div>
+                    <div class="answers" id="answers"></div>
+                    <div class="navigation">
+                        <button class="nav-btn" onclick="previousQuestion()" id="prevBtn">← Zurück</button>
+                        <button class="nav-btn" onclick="nextQuestion()" id="nextBtn">Weiter →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" class="results-container">
+            <h2 style="font-family: 'Fraunces', serif; font-size: 2.5rem; color: var(--secondary); margin-bottom: 30px; text-align: center;">Deine Ergebnisse</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #666;">Klicke auf eine Partei, um zu sehen, wie sie zu den einzelnen Thesen steht und mit deinen Antworten vergleichen.</p>
+            <div id="resultsContent"></div>
+            <button class="restart-btn" onclick="location.reload()">Neu starten</button>
+            
+            <div class="disclaimer">
+                <strong>Wichtiger Hinweis:</strong> Der WahlKompass ist ein vorläufiger Orientierungshelfer basierend auf aktuell verfügbaren Informationen. Für eine vollständige Analyse empfehlen wir den offiziellen Wahl-O-Mat der Bundeszentrale für politische Bildung (ab 19. Februar 2026 verfügbar) sowie die Lektüre der vollständigen Wahlprogramme der Parteien.
+            </div>
+        </div>
+    </div>
+
+    <script>
+const questions = [
+    {
+        id: 1,
+        text: "Rheinland-Pfalz soll bis 2040 klimaneutral werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Klimaneutralität bis 2040 ist im neuen Landesklimaschutzgesetz fest verankert. Wir investieren in Erneuerbare Energien, Wärmenetze und klimaneutrale Gebäude." },
+            "SPD": { pos: 1, statement: "Klimaschutz ist wichtig, aber die Transformation muss sozial gerecht erfolgen und Arbeitsplätze sichern." },
+            "CDU": { pos: 0, statement: "Klimaschutz ja, aber mit Augenmaß und ohne ideologische Vorgaben, die unsere Wirtschaft belasten." },
+            "FDP": { pos: 0, statement: "Klimaschutz durch Innovation und Marktmechanismen, nicht durch staatliche Verbote." },
+            "AfD": { pos: -2, statement: "Unrealistische Klimaziele schaden der Wirtschaft und belasten die Bürger mit hohen Kosten." },
+            "Die Linke": { pos: 2, statement: "Klimaneutralität ist notwendig und muss sozial gerecht umgesetzt werden mit öffentlichen Investitionen." },
+            "Freie Wähler": { pos: 0, statement: "Klimaschutz unterstützen wir, aber mit pragmatischen Lösungen für den ländlichen Raum." },
+            "ÖDP": { pos: 2, statement: "Klimaschutz ist die zentrale Aufgabe unserer Zeit und duldet keinen Aufschub." },
+            "Volt": { pos: 2, statement: "Ambitionierter Klimaschutz mit europäischen Lösungen ist unverzichtbar." },
+            "Tierschutzpartei": { pos: 1, statement: "Klimaschutz und Tierschutz gehen Hand in Hand." },
+            "BSW": { pos: 0, statement: "Klimaschutz ist wichtig, darf aber nicht zu Lasten der arbeitenden Bevölkerung gehen." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierter Klimaschutz mit wissenschaftlichen Methoden." }
+        }
+    },
+    {
+        id: 2,
+        text: "Der Ausbau von Windkraft und Photovoltaik in Rheinland-Pfalz soll deutlich beschleunigt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit verbindlichen Flächenzielen und weniger Bürokratie bauen wir Wind- und Solarenergie massiv aus." },
+            "SPD": { pos: 1, statement: "Erneuerbare Energien sind wichtig für unsere Energieversorgung und Unabhängigkeit." },
+            "CDU": { pos: 1, statement: "Ausbau ja, aber unter Berücksichtigung von Naturschutz und Akzeptanz vor Ort." },
+            "FDP": { pos: 1, statement: "Wir unterstützen den Ausbau erneuerbarer Energien durch Marktanreize." },
+            "AfD": { pos: -2, statement: "Windkraft zerstört unsere Landschaft und ist ineffizient. Wir brauchen verlässliche Energiequellen." },
+            "Die Linke": { pos: 2, statement: "Energiewende in öffentlicher Hand mit Bürgerbeteiligung." },
+            "Freie Wähler": { pos: 0, statement: "Ausbau mit Augenmaß und unter Beteiligung der Gemeinden." },
+            "ÖDP": { pos: 2, statement: "100% erneuerbare Energien so schnell wie möglich." },
+            "Volt": { pos: 2, statement: "Dezentrale Energieversorgung mit Bürgerenergieprojekten." },
+            "Tierschutzpartei": { pos: 1, statement: "Erneuerbare Energien ja, aber naturverträglich." },
+            "BSW": { pos: 0, statement: "Energiesicherheit hat Priorität, Erneuerbare sind Teil des Mix." },
+            "Humanisten": { pos: 1, statement: "Technologieoffener Ausbau basierend auf wissenschaftlichen Erkenntnissen." }
+        }
+    },
+    {
+        id: 3,
+        text: "Das Deutschlandticket soll dauerhaft günstig bleiben und für Schüler:innen kostenlos sein.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir wollen das Deutschlandticket günstig halten und für Schüler:innen sowie Freiwilligendienstleistende kostenlos anbieten." },
+            "SPD": { pos: 1, statement: "Bezahlbare Mobilität für alle ist ein soziales Anliegen." },
+            "CDU": { pos: 0, statement: "Das Ticket muss finanzierbar bleiben, Kostenexplosionen müssen vermieden werden." },
+            "FDP": { pos: -1, statement: "Subventionierter ÖPNV belastet den Haushalt, besser wäre zielgerichtete Förderung." },
+            "AfD": { pos: -1, statement: "Das Deutschlandticket ist zu teuer für den Steuerzahler." },
+            "Die Linke": { pos: 2, statement: "Kostenloser ÖPNV für alle ist unser Ziel." },
+            "Freie Wähler": { pos: 1, statement: "Günstige Tickets unterstützen wir, besonders im ländlichen Raum." },
+            "ÖDP": { pos: 1, statement: "Bezahlbare Mobilität für klimafreundlichen Verkehr." },
+            "Volt": { pos: 2, statement: "ÖPNV muss für junge Menschen erschwinglich sein." },
+            "Tierschutzpartei": { pos: 1, statement: "Günstige öffentliche Verkehrsmittel reduzieren Verkehr und Emissionen." },
+            "BSW": { pos: 1, statement: "Sozial gerechte Mobilität ist wichtig." },
+            "Humanisten": { pos: 1, statement: "Moderne Mobilität sollte für alle zugänglich sein." }
+        }
+    },
+    {
+        id: 4,
+        text: "In Innenstädten sollte Tempo 30 zum Standard werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Tempo 30 erhöht die Sicherheit, reduziert Lärm und schützt insbesondere Kinder und ältere Menschen." },
+            "SPD": { pos: 1, statement: "In Wohngebieten und vor Schulen macht Tempo 30 Sinn." },
+            "CDU": { pos: -1, statement: "Pauschales Tempo 30 lehnen wir ab, Kommunen sollen selbst entscheiden." },
+            "FDP": { pos: -2, statement: "Tempo 30 überall behindert den Verkehrsfluss und ist Bevormundung." },
+            "AfD": { pos: -2, statement: "Autofahrer werden gegängelt, freie Fahrt für freie Bürger." },
+            "Die Linke": { pos: 2, statement: "Tempo 30 für mehr Sicherheit und Lebensqualität in Städten." },
+            "Freie Wähler": { pos: -1, statement: "Nur wo es sinnvoll ist, nicht flächendeckend." },
+            "ÖDP": { pos: 2, statement: "Tempo 30 rettet Leben und schützt die Umwelt." },
+            "Volt": { pos: 2, statement: "Städte sollen für Menschen, nicht für Autos gemacht sein." },
+            "Tierschutzpartei": { pos: 1, statement: "Weniger Verkehr bedeutet auch weniger Tierleid." },
+            "BSW": { pos: 0, statement: "Verkehrssicherheit ist wichtig, aber ohne Ideologie." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Verkehrsplanung für mehr Sicherheit." }
+        }
+    },
+    {
+        id: 5,
+        text: "Der ökologische Landbau in Rheinland-Pfalz sollte deutlich ausgeweitet werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir fördern den Öko-Landbau mit dem Ökoaktionsplan und wollen den Bio-Anteil deutlich erhöhen." },
+            "SPD": { pos: 1, statement: "Ökologischer Landbau ist gut für Umwelt und regionale Wertschöpfung." },
+            "CDU": { pos: 0, statement: "Öko-Landbau hat seine Berechtigung, aber konventionelle Landwirtschaft ist genauso wichtig." },
+            "FDP": { pos: 0, statement: "Der Markt soll entscheiden, nicht staatliche Vorgaben." },
+            "AfD": { pos: -1, statement: "Ideologische Öko-Vorgaben gefährden die Ernährungssicherheit." },
+            "Die Linke": { pos: 2, statement: "Ökologische Landwirtschaft für gesunde Lebensmittel und Klimaschutz." },
+            "Freie Wähler": { pos: 1, statement: "Wir unterstützen unsere Landwirte bei der Umstellung auf Bio." },
+            "ÖDP": { pos: 2, statement: "100% Öko-Landbau muss das Ziel sein." },
+            "Volt": { pos: 1, statement: "Nachhaltiger Landbau für Zukunftssicherung." },
+            "Tierschutzpartei": { pos: 2, statement: "Ökologischer Landbau bedeutet weniger Pestizide und bessere Tierhaltung." },
+            "BSW": { pos: 1, statement: "Regionale Landwirtschaft stärken." },
+            "Humanisten": { pos: 1, statement: "Wissenschaftlich fundierte nachhaltige Landwirtschaft." }
+        }
+    },
+    {
+        id: 6,
+        text: "Das Land soll mehr Polizeikräfte einstellen.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Mehr Personal ja, aber auch in Prävention und soziale Arbeit investieren." },
+            "SPD": { pos: 2, statement: "Wir stärken die Polizei für mehr Sicherheit im Land." },
+            "CDU": { pos: 2, statement: "Wir sorgen für mehr Polizei, bessere Bezahlung und moderne Ausrüstung." },
+            "FDP": { pos: 1, statement: "Ein starker Rechtsstaat braucht ausreichend Polizei." },
+            "AfD": { pos: 2, statement: "Massive Aufstockung der Polizei für innere Sicherheit." },
+            "Die Linke": { pos: 0, statement: "Prävention statt Aufrüstung, soziale Ursachen von Kriminalität bekämpfen." },
+            "Freie Wähler": { pos: 2, statement: "Polizeipräsenz im ländlichen Raum stärken." },
+            "ÖDP": { pos: 0, statement: "Sicherheit ist wichtig, aber mit Augenmaß." },
+            "Volt": { pos: 1, statement: "Moderne Polizeiarbeit mit guter Ausbildung." },
+            "Tierschutzpartei": { pos: 0, statement: "Sicherheit ja, aber auch Tierschutzkontrollen verstärken." },
+            "BSW": { pos: 1, statement: "Bürgernähe und Sicherheit gehören zusammen." },
+            "Humanisten": { pos: 1, statement: "Effektive Polizeiarbeit mit rechtsstaatlichen Standards." }
+        }
+    },
+    {
+        id: 7,
+        text: "Rheinland-Pfalz soll mehr bezahlbaren Wohnraum durch staatliche Förderung schaffen.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit einer Landesentwicklungsgesellschaft sichern wir Grundstücke und schaffen bezahlbaren Wohnraum." },
+            "SPD": { pos: 2, statement: "Wohnen ist ein Grundrecht, das Land muss beim Wohnungsbau unterstützen." },
+            "CDU": { pos: 1, statement: "Wir fördern Wohneigentum mit einem Eigenheimzuschuss für Familien." },
+            "FDP": { pos: -1, statement: "Mehr Bauland und weniger Vorschriften statt staatlicher Eingriffe." },
+            "AfD": { pos: 0, statement: "Wohnungsbau ja, aber zuerst für Deutsche." },
+            "Die Linke": { pos: 2, statement: "Massiver sozialer Wohnungsbau und Mietpreisbremse." },
+            "Freie Wähler": { pos: 1, statement: "Wohnen im ländlichen Raum attraktiver machen." },
+            "ÖDP": { pos: 1, statement: "Bezahlbaren Wohnraum mit ökologischen Standards." },
+            "Volt": { pos: 2, statement: "Innovativer sozialer Wohnungsbau für alle." },
+            "Tierschutzpartei": { pos: 1, statement: "Bezahlbarer Wohnraum für Mensch und Tier." },
+            "BSW": { pos: 2, statement: "Wohnen muss bezahlbar bleiben für normale Familien." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Wohnungspolitik." }
+        }
+    },
+    {
+        id: 8,
+        text: "Hochschulen in Rheinland-Pfalz sollten eine bessere Grundfinanzierung erhalten.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Solide Grundfinanzierung für exzellente Forschung und Lehre." },
+            "SPD": { pos: 2, statement: "Bildung ist die wichtigste Investition in die Zukunft." },
+            "CDU": { pos: 1, statement: "Hochschulen sind wichtig, aber Finanzierung muss effizient sein." },
+            "FDP": { pos: 1, statement: "Hochschulen ja, aber auch private Finanzierung ermöglichen." },
+            "AfD": { pos: 0, statement: "Weniger Genderprofessuren, mehr echte Wissenschaft finanzieren." },
+            "Die Linke": { pos: 2, statement: "Gebührenfreies Studium und auskömmliche Hochschulfinanzierung." },
+            "Freie Wähler": { pos: 1, statement: "Bildung hat Priorität auch im Hochschulbereich." },
+            "ÖDP": { pos: 1, statement: "Bildung für nachhaltige Entwicklung stärken." },
+            "Volt": { pos: 2, statement: "Exzellente Hochschulen für innovative Gesellschaft." },
+            "Tierschutzpartei": { pos: 1, statement: "Forschung ohne Tierversuche fördern." },
+            "BSW": { pos: 1, statement: "Gute Bildung für alle Schichten." },
+            "Humanisten": { pos: 2, statement: "Wissenschaft und Forschung sind Grundlage des Fortschritts." }
+        }
+    },
+    {
+        id: 9,
+        text: "Startups und Gründer:innen sollten in Rheinland-Pfalz stärker gefördert werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit einer Startup-Strategie und besserer Wachstumsfinanzierung unterstützen wir Gründer:innen." },
+            "SPD": { pos: 1, statement: "Innovation und Gründergeist schaffen Arbeitsplätze." },
+            "CDU": { pos: 2, statement: "Bürokratieabbau und bessere Rahmenbedingungen für Gründer." },
+            "FDP": { pos: 2, statement: "Gründergeist ist Motor der Wirtschaft, weniger Staat, mehr Freiheit." },
+            "AfD": { pos: 1, statement: "Deutsche Gründer fördern." },
+            "Die Linke": { pos: 1, statement: "Gründungen ja, aber mit fairen Arbeitsbedingungen." },
+            "Freie Wähler": { pos: 1, statement: "Auch im ländlichen Raum Gründungen ermöglichen." },
+            "ÖDP": { pos: 1, statement: "Nachhaltige Startups besonders fördern." },
+            "Volt": { pos: 2, statement: "Innovative Startup-Kultur für moderne Wirtschaft." },
+            "Tierschutzpartei": { pos: 0, statement: "Tierfreundliche Startups unterstützen." },
+            "BSW": { pos: 1, statement: "Mittelstand und Gründer stärken." },
+            "Humanisten": { pos: 2, statement: "Innovation durch Förderung von Wissenschaft und Technik." }
+        }
+    },
+    {
+        id: 10,
+        text: "Der Naturschutz sollte Vorrang vor wirtschaftlichen Interessen haben.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Naturschutz sichert unsere Lebensgrundlagen und muss Priorität haben." },
+            "SPD": { pos: 0, statement: "Naturschutz und Wirtschaft müssen in Einklang gebracht werden." },
+            "CDU": { pos: -1, statement: "Naturschutz ja, aber nicht auf Kosten von Arbeitsplätzen." },
+            "FDP": { pos: -2, statement: "Wirtschaft schafft Wohlstand, übertriebener Naturschutz schadet." },
+            "AfD": { pos: -2, statement: "Ideologischer Naturschutz verhindert Entwicklung." },
+            "Die Linke": { pos: 1, statement: "Natur und Umwelt für kommende Generationen schützen." },
+            "Freie Wähler": { pos: 0, statement: "Ausgewogene Lösung zwischen Naturschutz und Entwicklung." },
+            "ÖDP": { pos: 2, statement: "Naturschutz ist nicht verhandelbar." },
+            "Volt": { pos: 1, statement: "Nachhaltiges Wirtschaften im Einklang mit der Natur." },
+            "Tierschutzpartei": { pos: 2, statement: "Natur- und Tierschutz sind Grundvoraussetzung." },
+            "BSW": { pos: 0, statement: "Pragmatischer Naturschutz." },
+            "Humanisten": { pos: 1, statement: "Wissenschaftsbasierter Naturschutz." }
+        }
+    },
+    {
+        id: 11,
+        text: "Rheinland-Pfalz braucht mehr Digitalisierung in Schulen und Verwaltung.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Digitalisierung für moderne Bildung und bürgerfreundliche Verwaltung." },
+            "SPD": { pos: 2, statement: "Digitalpakt umsetzen und Schulen fit für die Zukunft machen." },
+            "CDU": { pos: 2, statement: "Digitale Anträge, schnellere Verfahren, moderne Verwaltung." },
+            "FDP": { pos: 2, statement: "Digitalisierung ist Schlüssel zur Modernisierung." },
+            "AfD": { pos: 1, statement: "Digitalisierung ja, aber Grundlagen nicht vergessen." },
+            "Die Linke": { pos: 1, statement: "Digitalisierung für alle, nicht nur für Privilegierte." },
+            "Freie Wähler": { pos: 2, statement: "Digitale Infrastruktur auch im ländlichen Raum." },
+            "ÖDP": { pos: 1, statement: "Digitalisierung mit Datenschutz und Nachhaltigkeit." },
+            "Volt": { pos: 2, statement: "Digitale Verwaltung und moderne Bildung sind zentral." },
+            "Tierschutzpartei": { pos: 1, statement: "Digitalisierung kann auch Tierschutz unterstützen." },
+            "BSW": { pos: 1, statement: "Digitalisierung für Bürgerservice." },
+            "Humanisten": { pos: 2, statement: "Technologischer Fortschritt für bessere Gesellschaft." }
+        }
+    },
+    {
+        id: 12,
+        text: "Tierheime und Tierschutzorganisationen sollten mehr finanzielle Unterstützung vom Land erhalten.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir haben die Förderung deutlich erhöht und wollen Tierheime weiter stärken." },
+            "SPD": { pos: 1, statement: "Tierheime leisten wichtige Arbeit und verdienen Unterstützung." },
+            "CDU": { pos: 0, statement: "Tierschutz ist wichtig, aber mit Augenmaß finanzieren." },
+            "FDP": { pos: 0, statement: "Tierschutz durch private Initiativen." },
+            "AfD": { pos: 0, statement: "Andere Prioritäten sind wichtiger." },
+            "Die Linke": { pos: 2, statement: "Tierheime als Teil der Daseinsvorsorge finanzieren." },
+            "Freie Wähler": { pos: 1, statement: "Tierheime im ländlichen Raum unterstützen." },
+            "ÖDP": { pos: 2, statement: "Tierschutz ist Ausdruck unserer Werte." },
+            "Volt": { pos: 1, statement: "Moderne Tierschutzpolitik." },
+            "Tierschutzpartei": { pos: 2, statement: "Tierheime sind unverzichtbar und brauchen deutlich mehr Unterstützung." },
+            "BSW": { pos: 1, statement: "Tierschutz unterstützen wir." },
+            "Humanisten": { pos: 1, statement: "Tierwohl ist ethisch geboten." }
+        }
+    },
+    {
+        id: 13,
+        text: "Die Kommunen in Rheinland-Pfalz brauchen mehr finanzielle Unterstützung vom Land.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit KIPKI und dauerhaften Budgets stärken wir die Kommunen." },
+            "SPD": { pos: 2, statement: "Starke Kommunen sind Grundlage für Lebensqualität vor Ort." },
+            "CDU": { pos: 1, statement: "Kommunen sollen mehr Eigenverantwortung und finanzielle Mittel haben." },
+            "FDP": { pos: 0, statement: "Weniger Aufgaben statt mehr Geld für Kommunen." },
+            "AfD": { pos: 1, statement: "Kommunen vor Ort wissen am besten, was gebraucht wird." },
+            "Die Linke": { pos: 2, statement: "Kommunen sind unterfinanziert, das muss sich ändern." },
+            "Freie Wähler": { pos: 2, statement: "Kommunen sind Rückgrat unseres Landes." },
+            "ÖDP": { pos: 1, statement: "Starke Kommunen für nachhaltige Entwicklung." },
+            "Volt": { pos: 1, statement: "Moderne Kommunalverwaltung braucht Ressourcen." },
+            "Tierschutzpartei": { pos: 1, statement: "Kommunen sollen auch Tierschutz umsetzen können." },
+            "BSW": { pos: 2, statement: "Kommunale Selbstverwaltung stärken." },
+            "Humanisten": { pos: 1, statement: "Effiziente Kommunalverwaltung." }
+        }
+    },
+    {
+        id: 14,
+        text: "Rheinland-Pfalz sollte verstärkt in den Ausbau von Radwegen investieren.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit einer Wander- und Rad-Offensive bauen wir Radwege massiv aus." },
+            "SPD": { pos: 1, statement: "Radverkehr ist Teil moderner Mobilität." },
+            "CDU": { pos: 1, statement: "Radwege dort ausbauen, wo sie Sinn machen." },
+            "FDP": { pos: 0, statement: "Alle Verkehrsmittel gleich behandeln." },
+            "AfD": { pos: -1, statement: "Straßen für Autos haben Priorität." },
+            "Die Linke": { pos: 2, statement: "Fahrrad als klimafreundliches Verkehrsmittel fördern." },
+            "Freie Wähler": { pos: 1, statement: "Radwege auch auf dem Land ausbauen." },
+            "ÖDP": { pos: 2, statement: "Radverkehr für Klimaschutz und Gesundheit." },
+            "Volt": { pos: 2, statement: "Sichere Radinfrastruktur für alle." },
+            "Tierschutzpartei": { pos: 1, statement: "Weniger Autoverkehr schont auch Tiere." },
+            "BSW": { pos: 1, statement: "Sichere Verkehrswege für alle." },
+            "Humanisten": { pos: 1, statement: "Multimodale Verkehrskonzepte." }
+        }
+    },
+    {
+        id: 15,
+        text: "Die Integration von Geflüchteten sollte durch mehr Sprach- und Bildungsangebote gefördert werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Integration durch Bildung, Sprache und Teilhabe am Arbeitsmarkt." },
+            "SPD": { pos: 2, statement: "Integration ist Voraussetzung für Zusammenleben." },
+            "CDU": { pos: 1, statement: "Integration ja, aber mit Fordern und Fördern." },
+            "FDP": { pos: 1, statement: "Integration durch Bildung und Arbeit." },
+            "AfD": { pos: -2, statement: "Erst eigene Bürger fördern. Konsequente Abschiebung statt Integration." },
+            "Die Linke": { pos: 2, statement: "Gleiche Rechte und Chancen für alle Menschen." },
+            "Freie Wähler": { pos: 0, statement: "Gezielte Integration für Integrationswillige." },
+            "ÖDP": { pos: 1, statement: "Menschenwürdige Integration." },
+            "Volt": { pos: 2, statement: "Moderne Integrationspolitik für diverse Gesellschaft." },
+            "Tierschutzpartei": { pos: 1, statement: "Integration und Zusammenleben fördern." },
+            "BSW": { pos: 0, statement: "Integration ja, aber geordnet und kontrolliert." },
+            "Humanisten": { pos: 2, statement: "Humanistische Werte verlangen Integration." }
+        }
+    },
+    {
+        id: 16,
+        text: "Die Meisterausbildung im Handwerk sollte kostenlos sein.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Wir wollen den kostenlosen Meisterbrief einführen." },
+            "SPD": { pos: 1, statement: "Handwerk verdient Wertschätzung und Unterstützung." },
+            "CDU": { pos: 2, statement: "Mit uns wird die Meisterausbildung kostenlos." },
+            "FDP": { pos: 0, statement: "Bildungsgutscheine statt kostenloser Meister für alle." },
+            "AfD": { pos: 1, statement: "Deutsches Handwerk stärken." },
+            "Die Linke": { pos: 2, statement: "Bildung muss kostenlos sein auf allen Ebenen." },
+            "Freie Wähler": { pos: 2, statement: "Handwerk hat goldenen Boden - fördern wir es!" },
+            "ÖDP": { pos: 1, statement: "Handwerk für nachhaltige Wirtschaft." },
+            "Volt": { pos: 1, statement: "Berufliche Bildung aufwerten." },
+            "Tierschutzpartei": { pos: 0, statement: "Bildung ist wichtig." },
+            "BSW": { pos: 2, statement: "Handwerk und Mittelstand sind das Rückgrat." },
+            "Humanisten": { pos: 1, statement: "Gleichwertigkeit von akademischer und beruflicher Bildung." }
+        }
+    },
+    {
+        id: 17,
+        text: "Rheinland-Pfalz soll mehr in den Hochwasserschutz investieren.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit naturnahem Hochwasserschutz, Retentionsflächen und dem 7-Punkte-Plan schützen wir vor Flutkatastrophen." },
+            "SPD": { pos: 2, statement: "Nach der Ahrtal-Katastrophe hat Hochwasserschutz höchste Priorität." },
+            "CDU": { pos: 2, statement: "Hochwasserschutz ist Daseinsvorsorge." },
+            "FDP": { pos: 1, statement: "Technischer Hochwasserschutz ist wichtig." },
+            "AfD": { pos: 1, statement: "Schutz der Bürger vor Naturgefahren." },
+            "Die Linke": { pos: 2, statement: "Klimaanpassung und Hochwasserschutz gehören zusammen." },
+            "Freie Wähler": { pos: 2, statement: "Hochwasserschutz im ländlichen Raum verstärken." },
+            "ÖDP": { pos: 2, statement: "Natürlicher Hochwasserschutz durch Renaturierung." },
+            "Volt": { pos: 2, statement: "Klimaanpassung durch modernen Hochwasserschutz." },
+            "Tierschutzpartei": { pos: 1, statement: "Hochwasserschutz mit Naturschutz verbinden." },
+            "BSW": { pos: 2, statement: "Katastrophenschutz ist staatliche Kernaufgabe." },
+            "Humanisten": { pos: 1, statement: "Wissenschaftsbasierter Hochwasserschutz." }
+        }
+    },
+    {
+        id: 18,
+        text: "Private Feuerwerke sollten eingeschränkt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir wollen private Feuerwerke reduzieren zum Schutz von Mensch, Tier und Umwelt." },
+            "SPD": { pos: 0, statement: "Kommunen sollen selbst entscheiden können." },
+            "CDU": { pos: -1, statement: "Tradition bewahren, keine Verbote." },
+            "FDP": { pos: -2, statement: "Keine Bevormundung der Bürger." },
+            "AfD": { pos: -2, statement: "Deutsche Traditionen schützen." },
+            "Die Linke": { pos: 1, statement: "Lärmschutz und Sicherheit haben Priorität." },
+            "Freie Wähler": { pos: 0, statement: "Lokale Lösungen statt pauschaler Verbote." },
+            "ÖDP": { pos: 2, statement: "Feuerwerk schadet Umwelt und Tieren." },
+            "Volt": { pos: 1, statement: "Moderne Alternativen zu Feuerwerk." },
+            "Tierschutzpartei": { pos: 2, statement: "Feuerwerk verursacht massives Tierleid und muss verboten werden." },
+            "BSW": { pos: 0, statement: "Sicherheit ja, Verbotskultur nein." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Regulierung." }
+        }
+    },
+    {
+        id: 19,
+        text: "Der Weinbau sollte verstärkt auf ökologische Anbaumethoden umstellen.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir wollen den Öko-Weinbau deutlich ausweiten und fördern pilzwiderstandsfähige Rebsorten." },
+            "SPD": { pos: 1, statement: "Ökologischer Weinbau stärkt unsere Weinregionen." },
+            "CDU": { pos: 0, statement: "Winzer sollen selbst entscheiden, welche Methoden sie nutzen." },
+            "FDP": { pos: 0, statement: "Markt statt Vorschriften." },
+            "AfD": { pos: -1, statement: "Traditioneller Weinbau hat sich bewährt." },
+            "Die Linke": { pos: 1, statement: "Ökologischer Weinbau für Umwelt und Gesundheit." },
+            "Freie Wähler": { pos: 1, statement: "Unterstützung für umstellungswillige Winzer." },
+            "ÖDP": { pos: 2, statement: "100% Bio auch im Weinbau." },
+            "Volt": { pos: 1, statement: "Nachhaltiger Weinbau für die Zukunft." },
+            "Tierschutzpartei": { pos: 1, statement: "Weniger Pestizide schützen auch Insekten." },
+            "BSW": { pos: 0, statement: "Pragmatische Lösungen für Weinbau." },
+            "Humanisten": { pos: 1, statement: "Wissenschaftlich fundierte Anbaumethoden." }
+        }
+    },
+    {
+        id: 20,
+        text: "Krankenhäuser im ländlichen Raum müssen erhalten bleiben.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Medizinische Versorgung muss überall gewährleistet sein." },
+            "SPD": { pos: 2, statement: "Gleichwertige Lebensverhältnisse bedeuten auch medizinische Versorgung vor Ort." },
+            "CDU": { pos: 2, statement: "Wir wollen das Krankenhaussterben beenden und die Versorgung im ländlichen Raum sichern." },
+            "FDP": { pos: 0, statement: "Qualität vor Struktur, spezialisierte Kliniken sind besser." },
+            "AfD": { pos: 2, statement: "Krankenhaus-Standorte im ländlichen Raum sichern." },
+            "Die Linke": { pos: 2, statement: "Gesundheitsversorgung ist Daseinsvorsorge, keine Ware." },
+            "Freie Wähler": { pos: 2, statement: "Der ländliche Raum darf nicht abgehängt werden." },
+            "ÖDP": { pos: 2, statement: "Gesundheitsversorgung für alle sicherstellen." },
+            "Volt": { pos: 1, statement: "Innovative Versorgungskonzepte für ländliche Regionen." },
+            "Tierschutzpartei": { pos: 1, statement: "Gesundheitsversorgung auch auf dem Land." },
+            "BSW": { pos: 2, statement: "Daseinsvorsorge darf nicht privatisiert werden." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Gesundheitsversorgung." }
+        }
+    },
+    {
+        id: 21,
+        text: "Atomkraftwerke in den Nachbarländern sollten stillgelegt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Wir lehnen AKW europaweit ab und fordern die Stilllegung von Cattenom, Tihange und Doel." },
+            "SPD": { pos: 1, statement: "Atomkraft ist Hochrisikotechnologie." },
+            "CDU": { pos: -1, statement: "Energieversorgung unserer Nachbarn ist deren Entscheidung." },
+            "FDP": { pos: -1, statement: "Pragmatischer Energiemix ist notwendig." },
+            "AfD": { pos: -2, statement: "Atomkraft ist saubere und sichere Energie." },
+            "Die Linke": { pos: 2, statement: "Atomausstieg auch in Europa." },
+            "Freie Wähler": { pos: 0, statement: "Sicherheit hat Priorität." },
+            "ÖDP": { pos: 2, statement: "Atomkraft ist nicht nachhaltig." },
+            "Volt": { pos: 1, statement: "Europäische Energiewende ohne Atomkraft." },
+            "Tierschutzpartei": { pos: 2, statement: "Atomkraft gefährdet Mensch und Umwelt." },
+            "BSW": { pos: 0, statement: "Sichere Energieversorgung ist wichtiger." },
+            "Humanisten": { pos: 0, statement: "Technologieoffene Bewertung von Risiken." }
+        }
+    },
+    {
+        id: 22,
+        text: "Das Land sollte mehr in die Sanierung von Schulgebäuden investieren.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Mit CO₂-Schattenpreisen und gezielter Förderung machen wir Schulgebäude klimaneutral." },
+            "SPD": { pos: 2, statement: "Gute Schulen brauchen gute Gebäude." },
+            "CDU": { pos: 2, statement: "Schnellere Sanierung durch beschleunigte Verfahren." },
+            "FDP": { pos: 1, statement: "Private Mittel mobilisieren für Schulsanierung." },
+            "AfD": { pos: 1, statement: "Sanierung vor Neubau." },
+            "Die Linke": { pos: 2, statement: "Bildung braucht Investitionen in Infrastruktur." },
+            "Freie Wähler": { pos: 2, statement: "Schulen im ländlichen Raum nicht vergessen." },
+            "ÖDP": { pos: 2, statement: "Ökologische Sanierung von Schulen." },
+            "Volt": { pos: 2, statement: "Moderne Schulgebäude für moderne Bildung." },
+            "Tierschutzpartei": { pos: 1, statement: "Nachhaltige Sanierung." },
+            "BSW": { pos: 2, statement: "Investitionen in Bildungsinfrastruktur." },
+            "Humanisten": { pos: 2, statement: "Gute Lernumgebung ist wichtig." }
+        }
+    },
+    {
+        id: 23,
+        text: "Die Grundschulgarantie mit Betreuung bis 14 Uhr sollte eingeführt werden.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Ganztagsangebote für bessere Vereinbarkeit von Familie und Beruf." },
+            "SPD": { pos: 2, statement: "Verlässliche Betreuung entlastet Familien." },
+            "CDU": { pos: 2, statement: "Die Grundschulgarantie sichert Unterricht bis 14 Uhr mit Mittagessen und Hausaufgabenbetreuung." },
+            "FDP": { pos: 0, statement: "Flexible Lösungen statt Einheitsprogramm." },
+            "AfD": { pos: -1, statement: "Familie statt staatliche Rundumbetreuung." },
+            "Die Linke": { pos: 2, statement: "Gebührenfreie Ganztagsbetreuung für alle." },
+            "Freie Wähler": { pos: 1, statement: "Betreuung auch im ländlichen Raum sichern." },
+            "ÖDP": { pos: 1, statement: "Qualität vor Quantität bei Betreuung." },
+            "Volt": { pos: 2, statement: "Moderne Bildung mit Ganztagskonzepten." },
+            "Tierschutzpartei": { pos: 1, statement: "Familienfreundliche Strukturen." },
+            "BSW": { pos: 1, statement: "Unterstützung für arbeitende Familien." },
+            "Humanisten": { pos: 1, statement: "Bildung und Betreuung verbinden." }
+        }
+    },
+    {
+        id: 24,
+        text: "Das verpflichtende letzte Kita-Jahr vor der Einschulung sollte eingeführt werden.",
+        parties: {
+            "Grüne": { pos: 0, statement: "Frühkindliche Bildung ist wichtig, aber Freiwilligkeit hat Vorrang." },
+            "SPD": { pos: 1, statement: "Frühe Förderung für gleiche Startchancen." },
+            "CDU": { pos: 2, statement: "Ein verpflichtendes letztes Kita-Jahr, Sprachtests und gezielte Förderung bereiten Kinder besser auf die Schule vor." },
+            "FDP": { pos: 0, statement: "Anreize statt Pflicht." },
+            "AfD": { pos: 1, statement: "Deutschkenntnisse vor Einschulung sicherstellen." },
+            "Die Linke": { pos: 1, statement: "Bildung von Anfang an für alle." },
+            "Freie Wähler": { pos: 1, statement: "Vorbereitung auf Schule verbessern." },
+            "ÖDP": { pos: 0, statement: "Bildung ja, Pflicht mit Vorsicht." },
+            "Volt": { pos: 1, statement: "Frühe Förderung für Chancengleichheit." },
+            "Tierschutzpartei": { pos: 0, statement: "Bildung ist wichtig." },
+            "BSW": { pos: 1, statement: "Gleiche Startchancen für alle Kinder." },
+            "Humanisten": { pos: 1, statement: "Frühkindliche Bildung wissenschaftlich fundiert." }
+        }
+    },
+    {
+        id: 25,
+        text: "Bürokratie sollte durch automatische Genehmigungsfiktionen abgebaut werden.",
+        parties: {
+            "Grüne": { pos: 0, statement: "Bürokratieabbau ja, aber Umwelt- und Sozialstandards nicht opfern." },
+            "SPD": { pos: 0, statement: "Verfahren beschleunigen, aber mit Kontrolle." },
+            "CDU": { pos: 2, statement: "Wenn Behörden nicht innerhalb von drei Monaten entscheiden, gilt ein Antrag als genehmigt – ein Gamechanger." },
+            "FDP": { pos: 2, statement: "Automatische Genehmigung entfesselt Wirtschaft." },
+            "AfD": { pos: 1, statement: "Weniger Staat, mehr Freiheit." },
+            "Die Linke": { pos: -1, statement: "Kontrolle ist wichtig für Arbeitnehmer- und Umweltschutz." },
+            "Freie Wähler": { pos: 1, statement: "Pragmatische Lösungen für weniger Bürokratie." },
+            "ÖDP": { pos: -1, statement: "Umweltprüfungen dürfen nicht wegfallen." },
+            "Volt": { pos: 0, statement: "Digitale Prozesse statt Genehmigungsfiktionen." },
+            "Tierschutzpartei": { pos: -1, statement: "Tierschutzkontrollen brauchen Zeit." },
+            "BSW": { pos: 1, statement: "Entbürokratisierung für Mittelstand." },
+            "Humanisten": { pos: 0, statement: "Effizienz mit Qualitätssicherung." }
+        }
+    },
+    {
+        id: 26,
+        text: "Die Schulsozialarbeit sollte ausgebaut werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Schulsozialarbeit für Chancengleichheit und Unterstützung." },
+            "SPD": { pos: 2, statement: "Jedes Kind braucht bestmögliche Unterstützung." },
+            "CDU": { pos: 1, statement: "Lehrer stärken, aber auch soziale Unterstützung." },
+            "FDP": { pos: 0, statement: "Fokus auf Kernaufgaben der Schule." },
+            "AfD": { pos: 0, statement: "Lehrer statt Sozialarbeiter." },
+            "Die Linke": { pos: 2, statement: "Schulsozialarbeit ist unverzichtbar." },
+            "Freie Wähler": { pos: 1, statement: "Unterstützung wo nötig." },
+            "ÖDP": { pos: 1, statement: "Ganzheitliche Bildung mit sozialer Begleitung." },
+            "Volt": { pos: 2, statement: "Moderne Schule braucht multiprofessionelle Teams." },
+            "Tierschutzpartei": { pos: 1, statement: "Unterstützung für Kinder ist wichtig." },
+            "BSW": { pos: 1, statement: "Soziale Probleme früh angehen." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Unterstützung." }
+        }
+    },
+    {
+        id: 27,
+        text: "Ehrenamtliche Feuerwehrleute sollten eine Dankesprämie nach langjähriger Mitarbeit erhalten.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Ehrenamtliches Engagement verdient Anerkennung." },
+            "SPD": { pos: 1, statement: "Feuerwehr ist Rückgrat unserer Sicherheit." },
+            "CDU": { pos: 2, statement: "Eine Dankesprämie für ehrenamtliche Feuerwehrleute nach langjähriger Mitarbeit ist uns wichtig." },
+            "FDP": { pos: 0, statement: "Ehrenamt lebt von Freiwilligkeit, nicht von Prämien." },
+            "AfD": { pos: 1, statement: "Wertschätzung für unsere Helfer." },
+            "Die Linke": { pos: 1, statement: "Ehrenamt stärken und unterstützen." },
+            "Freie Wähler": { pos: 2, statement: "Feuerwehr auf dem Land besonders wichtig." },
+            "ÖDP": { pos: 1, statement: "Anerkennung für Engagement." },
+            "Volt": { pos: 1, statement: "Moderne Anerkennungskultur." },
+            "Tierschutzpartei": { pos: 0, statement: "Ehrenamt ist wichtig." },
+            "BSW": { pos: 1, statement: "Ehrenamt verdient Respekt." },
+            "Humanisten": { pos: 1, statement: "Engagement für Gemeinschaft würdigen." }
+        }
+    },
+    {
+        id: 28,
+        text: "Strenge Grenzkontrollen und konsequente Abschiebungen sollten Priorität haben.",
+        parties: {
+            "Grüne": { pos: -1, statement: "Humanität und Rechtsstaatlichkeit haben Vorrang, legale Einwanderungswege schaffen." },
+            "SPD": { pos: 0, statement: "Ordnung und Humanität in Balance bringen." },
+            "CDU": { pos: 2, statement: "Wir ordnen Migration und führen Kriminelle konsequent zurück." },
+            "FDP": { pos: 1, statement: "Kontrollierte Zuwanderung nach klaren Regeln." },
+            "AfD": { pos: 2, statement: "Grenzen dicht, konsequente Abschiebung aller Illegalen." },
+            "Die Linke": { pos: -2, statement: "Menschenrechte gelten auch an Grenzen." },
+            "Freie Wähler": { pos: 1, statement: "Geregelte Migration mit Kontrolle." },
+            "ÖDP": { pos: 0, statement: "Menschenwürdiger Umgang mit Migration." },
+            "Volt": { pos: -1, statement: "Europäische Lösungen statt nationaler Abschottung." },
+            "Tierschutzpartei": { pos: -1, statement: "Humanität hat Vorrang." },
+            "BSW": { pos: 1, statement: "Geordnete Migration im Interesse der Bevölkerung." },
+            "Humanisten": { pos: 0, statement: "Rechtsstaatliche Verfahren einhalten." }
+        }
+    },
+    {
+        id: 29,
+        text: "Cannabis sollte für Erwachsene vollständig legalisiert werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Regulierter Markt statt Schwarzmarkt, Jugendschutz durch Kontrolle." },
+            "SPD": { pos: 1, statement: "Entkriminalisierung mit Jugendschutz." },
+            "CDU": { pos: -2, statement: "Cannabis ist Einstiegsdroge, Legalisierung lehnen wir ab." },
+            "FDP": { pos: 1, statement: "Liberaler Umgang mit Cannabis für Erwachsene." },
+            "AfD": { pos: -2, statement: "Keine Drogenpolitik auf Kosten der Gesundheit." },
+            "Die Linke": { pos: 2, statement: "Legalisierung mit Prävention und Aufklärung." },
+            "Freie Wähler": { pos: -1, statement: "Gesundheitsschutz hat Vorrang." },
+            "ÖDP": { pos: -1, statement: "Vorsicht bei Suchtmitteln." },
+            "Volt": { pos: 2, statement: "Moderne Drogenpolitik nach wissenschaftlichen Erkenntnissen." },
+            "Tierschutzpartei": { pos: 0, statement: "Gesundheitspolitik ist nicht unser Schwerpunkt." },
+            "BSW": { pos: 0, statement: "Pragmatischer Umgang mit Cannabis." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Drogenpolitik." }
+        }
+    },
+    {
+        id: 30,
+        text: "Rheinland-Pfalz soll keine neuen Steuern oder Steuererhöhungen einführen.",
+        parties: {
+            "Grüne": { pos: 0, statement: "Steuereinnahmen für wichtige Investitionen nutzen, keine pauschale Ablehnung." },
+            "SPD": { pos: 0, statement: "Steuerliche Gerechtigkeit ist wichtig, Reiche sollen mehr beitragen." },
+            "CDU": { pos: 2, statement: "Meine Leitlinien sind: keine Steuererhöhungen und keine neuen Steuern." },
+            "FDP": { pos: 2, statement: "Keine neuen Steuern, Steuersenkungen wo möglich." },
+            "AfD": { pos: 2, statement: "Entlastung der Bürger statt Steuererhöhungen." },
+            "Die Linke": { pos: -1, statement: "Vermögende stärker besteuern für soziale Gerechtigkeit." },
+            "Freie Wähler": { pos: 1, statement: "Keine zusätzliche Belastung für Bürger und Betriebe." },
+            "ÖDP": { pos: -1, statement: "Ökologische Steuerreform für Nachhaltigkeit." },
+            "Volt": { pos: 0, statement: "Gerechtes Steuersystem." },
+            "Tierschutzpartei": { pos: 0, statement: "Steuerpolitik ist nicht unser Hauptthema." },
+            "BSW": { pos: 1, statement: "Keine zusätzliche Belastung der Mittelschicht." },
+            "Humanisten": { pos: 0, statement: "Rationale Steuerpolitik." }
+        }
+    },
+    {
+        id: 31,
+        text: "Gebührenfreie Kitas für alle Kinder sollten vollständig umgesetzt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Gebührenfreie frühkindliche Bildung ist sozial gerecht und fördert Chancengleichheit." },
+            "SPD": { pos: 2, statement: "Bildung muss von Anfang an kostenfrei sein." },
+            "CDU": { pos: 1, statement: "Gebührenfreiheit unterstützen wir, aber mit Qualitätssicherung." },
+            "FDP": { pos: 0, statement: "Gezielte Unterstützung statt Gießkannenprinzip." },
+            "AfD": { pos: 0, statement: "Familien entlasten, aber nicht durch Staatsausbau." },
+            "Die Linke": { pos: 2, statement: "Kostenfreie Bildung von der Kita bis zur Hochschule." },
+            "Freie Wähler": { pos: 1, statement: "Familien entlasten durch gebührenfreie Kitas." },
+            "ÖDP": { pos: 1, statement: "Frühkindliche Bildung muss allen offenstehen." },
+            "Volt": { pos: 2, statement: "Investition in Zukunft durch gebührenfreie Kitas." },
+            "Tierschutzpartei": { pos: 1, statement: "Soziale Gerechtigkeit für Familien." },
+            "BSW": { pos: 2, statement: "Familien brauchen echte Entlastung." },
+            "Humanisten": { pos: 1, statement: "Chancengleichheit durch frühe Bildung." }
+        }
+    },
+    {
+        id: 32,
+        text: "Der Ausbau des Glasfasernetzes hat höchste Priorität.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Flächendeckendes Glasfaser für moderne Infrastruktur überall." },
+            "SPD": { pos: 2, statement: "Digitale Teilhabe für Stadt und Land." },
+            "CDU": { pos: 2, statement: "Schnelles Internet ist Grundvoraussetzung für Wirtschaft und Gesellschaft." },
+            "FDP": { pos: 2, statement: "Digitale Infrastruktur ist zentral für Standort." },
+            "AfD": { pos: 1, statement: "Ausbau ja, aber mit Augenmaß." },
+            "Die Linke": { pos: 2, statement: "Digitale Daseinsvorsorge für alle." },
+            "Freie Wähler": { pos: 2, statement: "Ländlicher Raum darf nicht abgehängt werden." },
+            "ÖDP": { pos: 1, statement: "Digitalisierung mit Nachhaltigkeit." },
+            "Volt": { pos: 2, statement: "Digitale Infrastruktur als Grundrecht." },
+            "Tierschutzpartei": { pos: 1, statement: "Moderne Infrastruktur ist wichtig." },
+            "BSW": { pos: 2, statement: "Gleichwertige Lebensverhältnisse auch digital." },
+            "Humanisten": { pos: 2, statement: "Technologischer Fortschritt für alle." }
+        }
+    },
+    {
+        id: 33,
+        text: "Die Jagd sollte stärker reguliert werden zum Schutz von Wildtieren.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Ökologisch nachhaltige Jagd für gesunde Wälder." },
+            "SPD": { pos: 0, statement: "Balance zwischen Jagd und Naturschutz." },
+            "CDU": { pos: -1, statement: "Jäger leisten wichtigen Beitrag zum Naturschutz." },
+            "FDP": { pos: -1, statement: "Bewährte Jagdpraxis beibehalten." },
+            "AfD": { pos: -2, statement: "Traditionelle Jagd ist Kulturgut und schützen." },
+            "Die Linke": { pos: 1, statement: "Tierschutz hat Priorität." },
+            "Freie Wähler": { pos: 0, statement: "Pragmatische Jagd im Dialog mit Jägern." },
+            "ÖDP": { pos: 2, statement: "Naturschutz vor Jagdinteressen." },
+            "Volt": { pos: 1, statement: "Moderne Wildtiermanagement-Konzepte." },
+            "Tierschutzpartei": { pos: 2, statement: "Jagd massiv einschränken, Wildtiere besser schützen." },
+            "BSW": { pos: 0, statement: "Ausgewogene Regelung." },
+            "Humanisten": { pos: 0, statement: "Wissenschaftsbasiertes Wildtiermanagement." }
+        }
+    },
+    {
+        id: 34,
+        text: "Es sollte mehr Geld für Kulturförderung bereitgestellt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Kultur ist Grundlage unserer Gesellschaft und muss gefördert werden." },
+            "SPD": { pos: 2, statement: "Kultur für alle zugänglich machen." },
+            "CDU": { pos: 1, statement: "Kultur ist wichtig, aber effizient fördern." },
+            "FDP": { pos: 0, statement: "Private Kulturförderung stärken." },
+            "AfD": { pos: 0, statement: "Deutsche Kultur fördern, nicht alles." },
+            "Die Linke": { pos: 2, statement: "Kultur ist keine Ware, sondern Menschenrecht." },
+            "Freie Wähler": { pos: 1, statement: "Kultur im ländlichen Raum stärken." },
+            "ÖDP": { pos: 1, statement: "Kultur für nachhaltige Gesellschaft." },
+            "Volt": { pos: 2, statement: "Vielfältige Kulturlandschaft fördern." },
+            "Tierschutzpartei": { pos: 1, statement: "Kultur ist gesellschaftlich wichtig." },
+            "BSW": { pos: 1, statement: "Kultur für alle Schichten zugänglich." },
+            "Humanisten": { pos: 2, statement: "Kultur und Wissenschaft als Grundpfeiler." }
+        }
+    },
+    {
+        id: 35,
+        text: "Der soziale Wohnungsbau sollte massiv ausgebaut werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Bezahlbares Wohnen für alle durch staatlich geförderten Wohnungsbau." },
+            "SPD": { pos: 2, statement: "Wohnen ist Grundrecht und braucht staatliche Unterstützung." },
+            "CDU": { pos: 1, statement: "Wohnraum schaffen, aber auch privates Bauen fördern." },
+            "FDP": { pos: -1, statement: "Mehr Bauland statt staatlicher Wohnungsbau." },
+            "AfD": { pos: 0, statement: "Wohnraum für Deutsche zuerst." },
+            "Die Linke": { pos: 2, statement: "Massiver sozialer Wohnungsbau in öffentlicher Hand." },
+            "Freie Wähler": { pos: 1, statement: "Bezahlbares Wohnen auch im ländlichen Raum." },
+            "ÖDP": { pos: 1, statement: "Sozial und ökologisch bauen." },
+            "Volt": { pos: 2, statement: "Innovative soziale Wohnkonzepte." },
+            "Tierschutzpartei": { pos: 1, statement: "Wohnen für alle bezahlbar machen." },
+            "BSW": { pos: 2, statement: "Staat muss Wohnungsmarkt regulieren." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Wohnungspolitik." }
+        }
+    },
+    {
+        id: 36,
+        text: "Plastiktüten und Einwegplastik sollten komplett verboten werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Kreislaufwirtschaft statt Plastikflut, Mehrwegsysteme fördern." },
+            "SPD": { pos: 1, statement: "Weniger Plastik für saubere Umwelt." },
+            "CDU": { pos: 0, statement: "Alternativen fördern statt Verbote." },
+            "FDP": { pos: -1, statement: "Innovation statt Verbotspolitik." },
+            "AfD": { pos: -2, statement: "Keine Bevormundung der Bürger." },
+            "Die Linke": { pos: 1, statement: "Umweltschutz durch weniger Plastik." },
+            "Freie Wähler": { pos: 0, statement: "Pragmatische Lösungen für Plastikreduktion." },
+            "ÖDP": { pos: 2, statement: "Plastik schadet Umwelt massiv." },
+            "Volt": { pos: 2, statement: "Kreislaufwirtschaft konsequent umsetzen." },
+            "Tierschutzpartei": { pos: 2, statement: "Plastik bedroht Tiere und Ökosysteme." },
+            "BSW": { pos: 0, statement: "Umweltschutz ohne Ideologie." },
+            "Humanisten": { pos: 1, statement: "Wissenschaftsbasierte Müllvermeidung." }
+        }
+    },
+    {
+        id: 37,
+        text: "Videoüberwachung im öffentlichen Raum sollte ausgeweitet werden.",
+        parties: {
+            "Grüne": { pos: -1, statement: "Datenschutz und Freiheitsrechte wahren, Videoüberwachung mit Augenmaß." },
+            "SPD": { pos: 0, statement: "An Kriminalitätsschwerpunkten ja, flächendeckend nein." },
+            "CDU": { pos: 2, statement: "Mehr Videoüberwachung für mehr Sicherheit in Städten." },
+            "FDP": { pos: 0, statement: "Zielgerichtete Überwachung wo nötig." },
+            "AfD": { pos: 2, statement: "Überwachung für innere Sicherheit ausbauen." },
+            "Die Linke": { pos: -2, statement: "Überwachungsstaat ablehnen, Freiheitsrechte schützen." },
+            "Freie Wähler": { pos: 1, statement: "An gefährlichen Orten sinnvoll." },
+            "ÖDP": { pos: -1, statement: "Datenschutz hat hohen Stellenwert." },
+            "Volt": { pos: 0, statement: "Balance zwischen Sicherheit und Datenschutz." },
+            "Tierschutzpartei": { pos: -1, statement: "Freiheitsrechte schützen." },
+            "BSW": { pos: 1, statement: "Sicherheit durch gezielte Maßnahmen." },
+            "Humanisten": { pos: 0, statement: "Evidenzbasierte Sicherheitspolitik." }
+        }
+    },
+    {
+        id: 38,
+        text: "Der Mindestlohn sollte auf Landesebene über dem Bundesmindestlohn liegen.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Gute Arbeit muss fair bezahlt werden." },
+            "SPD": { pos: 1, statement: "Arbeit muss zum Leben reichen." },
+            "CDU": { pos: 0, statement: "Bundesweite Regelung ist sinnvoller." },
+            "FDP": { pos: -2, statement: "Mindestlohn schadet Arbeitsplätzen, Markt soll regeln." },
+            "AfD": { pos: 0, statement: "Bundesmindestlohn ist ausreichend." },
+            "Die Linke": { pos: 2, statement: "Deutlich höherer Mindestlohn für existenzsichernde Löhne." },
+            "Freie Wähler": { pos: 0, statement: "Regional unterschiedliche Lebenshaltungskosten beachten." },
+            "ÖDP": { pos: 1, statement: "Faire Löhne für gute Arbeit." },
+            "Volt": { pos: 1, statement: "Existenzsichernde Löhne ermöglichen." },
+            "Tierschutzpartei": { pos: 1, statement: "Soziale Gerechtigkeit ist wichtig." },
+            "BSW": { pos: 2, statement: "Löhne müssen zum Leben reichen." },
+            "Humanisten": { pos: 0, statement: "Evidenzbasierte Lohnpolitik." }
+        }
+    },
+    {
+        id: 39,
+        text: "Förderung für E-Autos sollte zugunsten des ÖPNV-Ausbaus gestrichen werden.",
+        parties: {
+            "Grüne": { pos: 0, statement: "Beides ist wichtig: E-Mobilität und ÖPNV-Ausbau." },
+            "SPD": { pos: 0, statement: "Beide Säulen der Verkehrswende fördern." },
+            "CDU": { pos: -1, statement: "Technologieoffenheit, auch E-Autos fördern." },
+            "FDP": { pos: -1, statement: "Markt soll entscheiden, keine einseitigen Förderungen." },
+            "AfD": { pos: 1, statement: "Schluss mit ideologischer E-Auto-Förderung." },
+            "Die Linke": { pos: 1, statement: "ÖPNV hat Priorität vor Individualverkehr." },
+            "Freie Wähler": { pos: 0, statement: "Auf dem Land brauchen wir beides." },
+            "ÖDP": { pos: 1, statement: "ÖPNV ist klimafreundlicher als E-Autos." },
+            "Volt": { pos: 0, statement: "Multimodale Mobilität mit allen Optionen." },
+            "Tierschutzpartei": { pos: 1, statement: "ÖPNV reduziert Verkehr insgesamt." },
+            "BSW": { pos: 0, statement: "Pragmatische Verkehrspolitik." },
+            "Humanisten": { pos: 0, statement: "Technologieoffene Verkehrswende." }
+        }
+    },
+    {
+        id: 40,
+        text: "Lehrer:innen sollten deutlich besser bezahlt werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Bildung braucht gut bezahlte und motivierte Lehrkräfte." },
+            "SPD": { pos: 2, statement: "Lehrer:innen leisten enorm viel und verdienen Anerkennung." },
+            "CDU": { pos: 1, statement: "Wertschätzung für Lehrkräfte auch finanziell zeigen." },
+            "FDP": { pos: 1, statement: "Leistungsorientierte Bezahlung für Lehrkräfte." },
+            "AfD": { pos: 1, statement: "Lehrer besser bezahlen, aber auch mehr fordern." },
+            "Die Linke": { pos: 2, statement: "Deutlich höhere Gehälter für alle Lehrkräfte." },
+            "Freie Wähler": { pos: 1, statement: "Lehrkräfte verdienen Wertschätzung." },
+            "ÖDP": { pos: 1, statement: "Bildung ist Investition in Zukunft." },
+            "Volt": { pos: 2, statement: "Attraktive Gehälter für moderne Bildung." },
+            "Tierschutzpartei": { pos: 1, statement: "Bildung ist gesellschaftlich zentral." },
+            "BSW": { pos: 2, statement: "Lehrer:innen müssen besser gestellt werden." },
+            "Humanisten": { pos: 2, statement: "Bildung braucht beste Lehrkräfte." }
+        }
+    },
+    {
+        id: 41,
+        text: "Windräder sollten nicht näher als 1000 Meter an Wohngebieten stehen.",
+        parties: {
+            "Grüne": { pos: -2, statement: "Pauschale Abstandsregeln verhindern Energiewende, differenzierte Lösungen finden." },
+            "SPD": { pos: -1, statement: "Zu strenge Abstände verhindern Windkraftausbau." },
+            "CDU": { pos: 0, statement: "Akzeptanz vor Ort ist wichtig, aber auch Energiewende." },
+            "FDP": { pos: 0, statement: "Lokale Entscheidungen statt pauschaler Vorgaben." },
+            "AfD": { pos: 2, statement: "Anwohner vor Windkraft schützen." },
+            "Die Linke": { pos: -1, statement: "Klimaschutz hat Priorität, aber mit Beteiligung." },
+            "Freie Wähler": { pos: 1, statement: "Rücksicht auf Anwohner nehmen." },
+            "ÖDP": { pos: -1, statement: "Energiewende braucht Windkraft." },
+            "Volt": { pos: -1, statement: "Flexible Regelungen für Energiewende." },
+            "Tierschutzpartei": { pos: 0, statement: "Naturverträglicher Ausbau wichtig." },
+            "BSW": { pos: 1, statement: "Anwohner haben berechtigte Interessen." },
+            "Humanisten": { pos: 0, statement: "Evidenzbasierte Abstandsregeln." }
+        }
+    },
+    {
+        id: 42,
+        text: "Unternehmen sollten zur Offenlegung ihrer CO₂-Emissionen verpflichtet werden.",
+        parties: {
+            "Grüne": { pos: 2, statement: "Transparenz über Klimaauswirkungen ist notwendig für Transformation." },
+            "SPD": { pos: 1, statement: "Klimaschutz braucht Transparenz bei Emissionen." },
+            "CDU": { pos: 0, statement: "Nicht zu bürokratisch, pragmatische Lösungen." },
+            "FDP": { pos: -1, statement: "Freiwilligkeit statt Zwang, keine Überregulierung." },
+            "AfD": { pos: -2, statement: "Bürokratischer Unsinn, der Unternehmen belastet." },
+            "Die Linke": { pos: 2, statement: "Konzerne müssen Verantwortung übernehmen und transparent sein." },
+            "Freie Wähler": { pos: 0, statement: "Mit Augenmaß, besonders für KMU." },
+            "ÖDP": { pos: 2, statement: "Klimaschutz braucht Transparenz und Kontrolle." },
+            "Volt": { pos: 2, statement: "Datenbasierte Klimapolitik benötigt Emissionsdaten." },
+            "Tierschutzpartei": { pos: 1, statement: "Umweltschutz braucht Transparenz." },
+            "BSW": { pos: 0, statement: "Klimaschutz ja, aber ohne KMU zu überfordern." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierter Klimaschutz braucht Daten." }
+        }
+    },
+    {
+        id: 43,
+        text: "Die Landesverwaltung sollte eine 4-Tage-Woche testen.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Moderne Arbeitszeitmodelle für bessere Work-Life-Balance testen." },
+            "SPD": { pos: 1, statement: "Flexible Arbeitsmodelle können Attraktivität als Arbeitgeber erhöhen." },
+            "CDU": { pos: -1, statement: "Verwaltung muss Bürger:innen verlässlich dienen, 5-Tage-Woche beibehalten." },
+            "FDP": { pos: 0, statement: "Flexible Lösungen wo sinnvoll, aber keine pauschale Verkürzung." },
+            "AfD": { pos: -2, statement: "Verwaltung arbeitet schon zu wenig, keine Arbeitszeitverkürzung." },
+            "Die Linke": { pos: 2, statement: "Arbeitszeitverkürzung bei vollem Lohnausgleich als Modell der Zukunft." },
+            "Freie Wähler": { pos: 0, statement: "Pragmatisch testen, wo es passt." },
+            "ÖDP": { pos: 1, statement: "Work-Life-Balance ist wichtig für Gesundheit." },
+            "Volt": { pos: 2, statement: "Moderne Arbeitsmodelle für attraktiven öffentlichen Dienst." },
+            "Tierschutzpartei": { pos: 0, statement: "Arbeitsbedingungen sind wichtig." },
+            "BSW": { pos: 0, statement: "Erst testen, dann entscheiden." },
+            "Humanisten": { pos: 1, statement: "Evidenzbasierte Arbeitsmodelle ausprobieren." }
+        }
+    },
+    {
+        id: 44,
+        text: "Rheinland-Pfalz sollte eigene Landesmedien (TV/Radio) weiter fördern.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Regionale Medienvielfalt stärkt Demokratie und Information." },
+            "SPD": { pos: 1, statement: "Öffentlich-rechtliche Medien sind wichtig für Informationsvielfalt." },
+            "CDU": { pos: 1, statement: "Regionale Berichterstattung erhalten." },
+            "FDP": { pos: 0, statement: "Rundfunkbeitrag kritisch prüfen, keine Ausweitung." },
+            "AfD": { pos: -2, statement: "Zwangsfinanzierte Staatsmedien abschaffen." },
+            "Die Linke": { pos: 1, statement: "Unabhängige Medien für demokratische Gesellschaft." },
+            "Freie Wähler": { pos: 1, statement: "Regionale Medien für ländlichen Raum wichtig." },
+            "ÖDP": { pos: 1, statement: "Demokratie braucht unabhängige Medien." },
+            "Volt": { pos: 1, statement: "Medienvielfalt für informierte Gesellschaft." },
+            "Tierschutzpartei": { pos: 0, statement: "Medien sind wichtig." },
+            "BSW": { pos: 0, statement: "Medien ja, aber reformieren und entblähen." },
+            "Humanisten": { pos: 1, statement: "Pluralistische Medienlandschaft fördern." }
+        }
+    },
+    {
+        id: 45,
+        text: "Subventionen für Flughäfen sollten gestrichen werden.",
+        parties: {
+            "Grüne": { pos: 1, statement: "Klimaschädlichen Flugverkehr nicht subventionieren, Bahn fördern." },
+            "SPD": { pos: 0, statement: "Flughäfen sind Wirtschaftsfaktor, aber kritisch prüfen." },
+            "CDU": { pos: -1, statement: "Flughäfen sind wichtig für Standort und Mobilität." },
+            "FDP": { pos: 0, statement: "Subventionen kritisch prüfen, Wettbewerb stärken." },
+            "AfD": { pos: -1, statement: "Flughäfen als Infrastruktur erhalten." },
+            "Die Linke": { pos: 1, statement: "Geld für Bahn statt Flughäfen." },
+            "Freie Wähler": { pos: -1, statement: "Regionale Erreichbarkeit sichern." },
+            "ÖDP": { pos: 2, statement: "Klimaschädliche Subventionen abbauen." },
+            "Volt": { pos: 1, statement: "Nachhaltige Mobilität fördern." },
+            "Tierschutzpartei": { pos: 1, statement: "Klimaschutz vor Flugverkehr." },
+            "BSW": { pos: 0, statement: "Infrastruktur erhalten, aber effizient." },
+            "Humanisten": { pos: 0, statement: "Evidenzbasierte Verkehrspolitik." }
+        }
+    }
+];
+
+        let currentQuestion = 0;
+        let answers = {};
+        let weights = {}; // Track which questions are weighted double
+
+        function startQuiz() {
+            document.getElementById('intro').style.display = 'none';
+            document.querySelector('.start-section').style.display = 'none';
+            document.getElementById('quiz').classList.add('active');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            const isWeighted = weights[currentQuestion] || false;
+            document.getElementById('questionNumber').textContent = `Frage ${currentQuestion + 1} von ${questions.length}`;
+            document.getElementById('questionText').innerHTML = question.text + (isWeighted ? ' <span class="weight-indicator">⭐⭐</span>' : '');
+            
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = `
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="selectAnswer(2)" data-value="2">
+                        Stimme voll zu
+                    </button>
+                    <button class="answer-btn" onclick="selectAnswer(1)" data-value="1">
+                        Stimme eher zu
+                    </button>
+                    <button class="answer-btn" onclick="selectAnswer(0)" data-value="0">
+                        Neutral
+                    </button>
+                    <button class="answer-btn" onclick="selectAnswer(-1)" data-value="-1">
+                        Stimme eher nicht zu
+                    </button>
+                    <button class="answer-btn" onclick="selectAnswer(-2)" data-value="-2">
+                        Stimme gar nicht zu
+                    </button>
+                </div>
+                <div class="special-options">
+                    <button class="special-btn ${isWeighted ? 'active' : ''}" onclick="toggleWeight()" id="weightBtn">
+                        ${isWeighted ? '⭐ Doppelt gewichtet' : '⭐ Doppelt gewichten'}
+                    </button>
+                    <button class="special-btn" onclick="skipQuestion()">
+                        ⏭️ Überspringen
+                    </button>
+                </div>
+            `;
+
+            if (answers[currentQuestion] !== undefined) {
+                const buttons = answersDiv.querySelectorAll('.answer-btn');
+                buttons.forEach(btn => {
+                    if (parseInt(btn.dataset.value) === answers[currentQuestion]) {
+                        btn.classList.add('selected');
+                    }
+                });
+            }
+
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            updateProgress();
+        }
+
+        function selectAnswer(value) {
+            answers[currentQuestion] = value;
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function toggleWeight() {
+            weights[currentQuestion] = !weights[currentQuestion];
+            const weightBtn = document.getElementById('weightBtn');
+            if (weights[currentQuestion]) {
+                weightBtn.classList.add('active');
+                weightBtn.innerHTML = '⭐ Doppelt gewichtet';
+            } else {
+                weightBtn.classList.remove('active');
+                weightBtn.innerHTML = '⭐ Doppelt gewichten';
+            }
+            // Update question text to show stars
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').innerHTML = question.text + (weights[currentQuestion] ? ' <span class="weight-indicator">⭐⭐</span>' : '');
+        }
+
+        function skipQuestion() {
+            answers[currentQuestion] = null; // Mark as skipped
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('Bitte wähle eine Antwort aus oder überspringe die Frage!');
+                return;
+            }
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function getAnswerEmoji(value) {
+            if (value === 2) return '✅';
+            if (value === 1) return '👍';
+            if (value === 0) return '〰️';
+            if (value === -1) return '👎';
+            if (value === -2) return '❌';
+            return '?';
+        }
+
+        function getAnswerText(value) {
+            if (value === 2) return 'Stimme voll zu';
+            if (value === 1) return 'Stimme eher zu';
+            if (value === 0) return 'Neutral';
+            if (value === -1) return 'Stimme eher nicht zu';
+            if (value === -2) return 'Stimme gar nicht zu';
+            return 'Keine Position';
+        }
+
+        function toggleDetails(partyName) {
+            const details = document.getElementById(`details-${partyName}`);
+            if (details) {
+                details.classList.toggle('active');
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz').classList.remove('active');
+            document.getElementById('results').classList.add('active');
+
+            const partyScores = {};
+            const parties = Object.keys(questions[0].parties);
+
+            parties.forEach(party => {
+                partyScores[party] = {
+                    score: 0,
+                    maxPossibleScore: 0,
+                    details: []
+                };
+            });
+
+            questions.forEach((question, index) => {
+                const userAnswer = answers[index];
+                const isWeighted = weights[index] || false;
+                const multiplier = isWeighted ? 2 : 1;
+                const maxScoreForQuestion = 2 * multiplier;
+                
+                parties.forEach(party => {
+                    const partyData = question.parties[party];
+                    const partyPosition = partyData.pos;
+                    
+                    // Only count if not skipped
+                    if (userAnswer !== null && userAnswer !== undefined) {
+                        const difference = Math.abs(userAnswer - partyPosition);
+                        const questionScore = (2 - difference) * multiplier;
+                        partyScores[party].score += questionScore;
+                        partyScores[party].maxPossibleScore += maxScoreForQuestion;
+                    } else {
+                        // Skipped question - don't add to score but track in details
+                        partyScores[party].maxPossibleScore += maxScoreForQuestion;
+                    }
+                    
+                    partyScores[party].details.push({
+                        question: question.text,
+                        userAnswer: userAnswer,
+                        partyPosition: partyPosition,
+                        statement: partyData.statement,
+                        isWeighted: isWeighted,
+                        isSkipped: userAnswer === null || userAnswer === undefined
+                    });
+                });
+            });
+
+            const sortedParties = Object.entries(partyScores)
+                .map(([party, data]) => ({
+                    party,
+                    score: data.score,
+                    maxScore: data.maxPossibleScore,
+                    percentage: data.maxPossibleScore > 0 ? Math.round((data.score / data.maxPossibleScore) * 100) : 0,
+                    details: data.details
+                }))
+                .sort((a, b) => b.percentage - a.percentage);
+
+            const resultsHTML = sortedParties.map((result, index) => `
+                <div class="result-card" style="animation-delay: ${index * 0.1}s" onclick="toggleDetails('${result.party}')">
+                    <div class="result-header">
+                        <span class="party-name">${result.party}</span>
+                        <span class="match-score">${result.percentage}%</span>
+                    </div>
+                    <div class="match-bar">
+                        <div class="match-bar-fill" style="width: ${result.percentage}%"></div>
+                    </div>
+                    <button class="expand-btn" onclick="event.stopPropagation(); toggleDetails('${result.party}')">
+                        <span>▼</span> Details anzeigen
+                    </button>
+                    <div class="party-details" id="details-${result.party}">
+                        ${result.details.map((detail, idx) => `
+                            <div class="detail-item">
+                                <div class="detail-question">
+                                    ${idx + 1}. ${detail.question}
+                                    ${detail.isWeighted ? ' <span class="weight-indicator">⭐⭐</span>' : ''}
+                                </div>
+                                ${detail.isSkipped ? `
+                                    <div class="user-answer">
+                                        <span class="answer-icon">⏭️</span>
+                                        <strong>Meine Antwort:</strong> Übersprungen
+                                    </div>
+                                ` : `
+                                    <div class="user-answer">
+                                        <span class="answer-icon">${getAnswerEmoji(detail.userAnswer)}</span>
+                                        <strong>Meine Antwort:</strong> ${getAnswerText(detail.userAnswer)}
+                                    </div>
+                                `}
+                                <div class="detail-answer">
+                                    <span class="answer-icon">${getAnswerEmoji(detail.partyPosition)}</span>
+                                    <strong>${result.party}:</strong> ${getAnswerText(detail.partyPosition)}
+                                </div>
+                                <div class="detail-statement">"${detail.statement}"</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('resultsContent').innerHTML = resultsHTML;
+        }
+    </script>
+</body>
+</html>
